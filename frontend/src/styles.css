@@ -228,6 +228,403 @@ tr:last-child td {
   color: var(--破);
   font-weight: 700;
 }
+.徽废 {
+  color: var(--琥珀);
+  font-weight: 700;
+}
+.大徽 {
+  font-size: 0.95rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.通字 {
+  color: var(--通);
+  font-weight: 700;
+}
+.破字 {
+  color: var(--破);
+  font-weight: 700;
+}
+
+/* ---- 05 占位释同票：忙灯灯点（方向只来自后端唯一派生） ---- */
+.灯点 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  vertical-align: -2px;
+  margin-right: 3px;
+  flex: none;
+}
+.灯点.灯灭 {
+  background: radial-gradient(circle at 35% 30%, #46536a, #171d27 70%);
+}
+.灯点.灯亮 {
+  background: radial-gradient(circle at 35% 30%, #ffe3a6, var(--琥珀) 55%, var(--琥珀深));
+  border-color: #ffd98a;
+  animation: 灯晕 1.7s ease-in-out infinite;
+}
+@keyframes 灯晕 {
+  0%,
+  100% {
+    box-shadow: 0 0 3px 1px rgba(226, 160, 58, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgba(226, 160, 58, 0.9);
+  }
+}
+.灯文 {
+  font-weight: 700;
+}
+.灯副 {
+  color: var(--字淡);
+  font-size: 0.8rem;
+}
+.灯格 {
+  white-space: nowrap;
+}
+
+/* ---- 票态徽 / 向徽 / 小按钮 ---- */
+.票态徽 {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid var(--线);
+  color: var(--字淡);
+  white-space: nowrap;
+}
+.票态徽.钉 {
+  color: #1a1408;
+  background: linear-gradient(180deg, #f0b84a, var(--琥珀));
+  border-color: var(--琥珀深);
+}
+.票态徽.释 {
+  color: #06201b;
+  background: linear-gradient(180deg, #4fb8a0, var(--通));
+  border-color: #2c6f5e;
+}
+.向徽 {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--字淡);
+  white-space: nowrap;
+}
+.向徽.释 {
+  color: #7fd4c2;
+  background: rgba(61, 155, 132, 0.16);
+}
+.向徽.拔 {
+  color: var(--琥珀);
+  background: rgba(226, 160, 58, 0.14);
+}
+button.小钮 {
+  padding: 0.32rem 0.62rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+.操作格 {
+  white-space: nowrap;
+}
+.操作格 button + button {
+  margin-left: 0.4rem;
+}
+button.释钮 {
+  background: linear-gradient(180deg, #4fb8a0, var(--通));
+  border-color: #2c6f5e;
+  color: #06201b;
+}
+button.对拍钮 {
+  background: transparent;
+  color: var(--琥珀);
+  border: 1px solid var(--琥珀);
+  box-shadow: inset 0 0 0 1px rgba(226, 160, 58, 0.12), 0 0 0 rgba(226, 160, 58, 0);
+  letter-spacing: 0.04em;
+}
+button.对拍钮:hover:not(:disabled) {
+  background: rgba(226, 160, 58, 0.12);
+  box-shadow: 0 0 12px rgba(226, 160, 58, 0.25);
+}
+
+/* ---- 错码条（错码占位释票，与核证同屏） ---- */
+.错码同屏 {
+  margin: 0 0 0.4rem;
+}
+.错码条 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(212, 101, 90, 0.12);
+  border: 1px solid var(--破);
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+}
+.错码牌 {
+  background: var(--破);
+  color: #1c0d0b;
+  font-weight: 800;
+  padding: 0.18rem 0.6rem;
+  border-radius: 4px;
+  font-family: var(--牌);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.错码文 {
+  color: #f2c6c1;
+  flex: 1;
+  min-width: 12rem;
+}
+.证内错码 {
+  font-size: 0.78rem;
+  padding: 0.14rem 0.5rem;
+  font-family: var(--正);
+  letter-spacing: 0;
+}
+
+/* ---- 核证面板（四组：占位有无/流水释行/口态/核对点） ---- */
+.证区外 {
+  margin: 0.4rem 0 1.1rem;
+}
+.证区操作 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+.证卡 {
+  background: linear-gradient(180deg, rgba(28, 34, 43, 0.96), rgba(20, 25, 33, 0.96));
+  border: 1px solid var(--线);
+  border-top: 2px solid var(--琥珀);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin: 0.9rem 0;
+}
+.证头 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.证头左 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.证题 {
+  margin: 0;
+  font-family: var(--牌);
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+}
+.证票号 {
+  color: var(--琥珀);
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--线);
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+.证来源 {
+  font-size: 0.78rem;
+  color: var(--字淡);
+  border: 1px dashed var(--线);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+.证头右 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.证结论 {
+  margin: 0.65rem 0 0.8rem;
+  font-size: 0.92rem;
+}
+.证结论.通 {
+  color: #8fd8c6;
+}
+.证结论.破 {
+  color: #ef9a90;
+}
+.证组grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.7rem;
+}
+.证组 {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--线);
+  border-radius: 6px;
+  padding: 0.7rem 0.8rem;
+  min-width: 0;
+}
+.证组宽 {
+  grid-column: 1 / -1;
+}
+.证组题 {
+  margin: 0 0 0.55rem;
+  font-size: 0.86rem;
+  color: var(--琥珀);
+  letter-spacing: 0.08em;
+  border-bottom: 1px dashed var(--线);
+  padding-bottom: 0.35rem;
+}
+.证字段 {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  padding: 0.17rem 0;
+}
+.证字段名 {
+  color: var(--字淡);
+  white-space: nowrap;
+}
+.证字段值 {
+  text-align: right;
+  word-break: break-all;
+}
+.证空 {
+  color: var(--字淡);
+  font-size: 0.82rem;
+  margin: 0.3rem 0;
+}
+.核点列 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.核点 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.55rem;
+  font-size: 0.83rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.18);
+  border-left: 3px solid var(--线);
+}
+.核点.过 {
+  border-left-color: var(--通);
+}
+.核点.破 {
+  border-left-color: var(--破);
+  background: rgba(212, 101, 90, 0.08);
+}
+.核点标 {
+  font-weight: 800;
+}
+.核点.过 .核点标 {
+  color: var(--通);
+}
+.核点.破 .核点标 {
+  color: var(--破);
+}
+.核点名 {
+  font-weight: 700;
+}
+.核点期望,
+.核点实际 {
+  color: var(--字淡);
+  font-size: 0.8rem;
+}
+
+/* ---- 灯行同向对拍面板（两页共用） ---- */
+.对拍板 {
+  margin-top: 1.5rem;
+  border: 1px solid var(--线);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  background: rgba(18, 21, 26, 0.62);
+}
+.对拍头 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.对拍小节题 {
+  margin: 1.05rem 0 0.5rem;
+  font-size: 0.92rem;
+  color: var(--字);
+}
+.内表 {
+  margin-bottom: 0.4rem;
+}
+.内表 table {
+  font-size: 0.84rem;
+}
+.结论文 {
+  white-space: normal;
+  min-width: 14rem;
+  color: var(--字淡);
+}
+.对拍总览 {
+  font-size: 0.92rem;
+}
+.行破 {
+  background: rgba(212, 101, 90, 0.08);
+}
+.行释 {
+  background: rgba(61, 155, 132, 0.1);
+  box-shadow: inset 3px 0 0 var(--通);
+}
+.行释废 {
+  background: rgba(226, 160, 58, 0.1);
+  box-shadow: inset 3px 0 0 var(--琥珀);
+}
+.流水表 .备注格 {
+  white-space: normal;
+  min-width: 11rem;
+  color: var(--字淡);
+  font-size: 0.82rem;
+}
+.时格 {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  color: var(--字淡);
+}
+.孤证条 {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.chip.孤证 {
+  border: 1px solid var(--破);
+  color: #ef9a90;
+  border-radius: 999px;
+  padding: 0.12rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .灯点.灯亮 {
+    animation: none;
+  }
+}
 
 @media (max-width: 720px) {
   .牌名 {
@@ -235,5 +632,8 @@ tr:last-child td {
   }
   .导内 {
     padding: 0.45rem 0.75rem;
+  }
+  .证组grid {
+    grid-template-columns: 1fr;
   }
 }

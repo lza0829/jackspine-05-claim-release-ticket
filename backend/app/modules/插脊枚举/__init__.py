@@ -201,33 +201,15 @@ def 钉占位(c, 结点号: str, 接口序: int = 0, 幂等键: str = "") -> dic
 
 
 def 释占位(c, 占位号: str) -> dict:
-    row = c.execute("SELECT * FROM 接口占位 WHERE 占位号=?", (占位号,)).fetchone()
-    if not row:
-        raise 脊异常("占位不存在")
-    if row["态"] != "钉":
-        raise 脊异常("占位未钉")
-    ts = 现在()
-    c.execute(
-        "UPDATE 接口占位 SET 态=?, 释时=? WHERE 占位号=?",
-        ("释", ts, 占位号),
-    )
-    left = c.execute(
-        "SELECT COUNT(*) FROM 接口占位 WHERE 口号=? AND 态='钉'",
-        (row["口号"],),
-    ).fetchone()[0]
-    新态 = "有树" if left == 0 else "忙"
-    # 若树已空则空（热拔半截场景可能树还在）
-    树数 = c.execute(
-        "SELECT COUNT(*) FROM 枚举树 WHERE 口号=?", (row["口号"],)
-    ).fetchone()[0]
-    if 树数 == 0 and left == 0:
-        新态 = "空"
-    c.execute(
-        "UPDATE 宿主口册 SET 态=?, 更新时=? WHERE 口号=?",
-        (新态, ts, row["口号"]),
-    )
-    c.commit()
-    return {"占位号": 占位号, "态": "释", "口态": 新态}
+    """旧释占位入口：委托 05 占位释同票模块，保证钉/释同票同终态。
+
+    同票模块在同一事务内完成：权威占位行翻转 + 插拔流水释行旁证 +
+    忙灯按唯一派生刷新，并在提交后核证。这里保留旧返回外形供老调用方使用。
+    """
+    from app.modules import 占位释同票
+
+    out = 占位释同票.释同票(c, 占位号)
+    return {"占位号": 占位号, "态": "释", "口态": out["口态"]}
 
 
 def 拔(c, 口号: str) -> dict:
@@ -308,13 +290,34 @@ def 枚口核(c, 口号: str | None = None) -> dict:
             过 = 树根 == 0 and 钉 == 0
         if not 过:
             全过 = False
+        # 05 占位释同票：枚口核四字段同源 —— 忙灯/派生口态/有效释行
+        # 全部由占位释同票的唯一派生与核证算法给出，不另起一套说法。
+        from app.modules import 占位释同票 as 释票
+
+        派生 = 释票.派生口态(c, 口号_)
+        灯向 = 释票.忙灯向(钉)
+        有效释行 = c.execute(
+            "SELECT COUNT(*) FROM 插拔流水 WHERE 口号=? AND 向='释' AND 结果='成'",
+            (口号_,),
+        ).fetchone()[0]
+        灯账同向 = (
+            (p["态"] in ("忙", "忙拔")) == (灯向 == "亮")
+            if p["态"]
+            else True
+        )
+        if not 灯账同向:
+            全过 = False
         行.append(
             {
                 "口号": 口号_,
                 "口态": p["态"],
+                "派生口态": 派生,
+                "忙灯": 灯向,
                 "树根": 树根,
                 "钉中": 钉,
-                "核对": "过" if 过 else "破",
+                "有效释行": int(有效释行),
+                "灯账同向": "是" if 灯账同向 else "否",
+                "核对": "过" if 过 and 灯账同向 else "破",
             }
         )
     return {"全过": 全过, "行": 行}

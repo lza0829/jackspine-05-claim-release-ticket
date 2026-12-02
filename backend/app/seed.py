@@ -55,5 +55,12 @@ def 初始化库() -> None:
             )
     if c.execute("SELECT COUNT(*) FROM 宿主口册").fetchone()[0] == 0:
         插脊枚举.演示清台(c)
+    # 05 占位释同票现场：seed 口甲钉中一行（插棒长树 + 接口0 钉票），
+    # 并做一次拉起收敛，保证启动即唯一终态。
+    from app.modules import 占位释同票
+
+    占位释同票.确保同票列(c)
+    占位释同票.播种口甲钉中一行(c)
+    占位释同票.收敛半截释(c)
     c.commit()
     c.close()
